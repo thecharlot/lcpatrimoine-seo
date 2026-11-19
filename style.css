@@ -1278,6 +1278,8 @@ footer {
 }
 
 .footer-about p { font-size: 0.9rem; line-height: 1.7; }
+.footer-about .footer-reg { margin-top: 12px; font-size: 0.82rem; color: rgba(255,255,255,0.75); }
+.footer-about .footer-reg a { color: inherit; text-decoration: underline; }
 
 footer h3, footer h4 {
     color: var(--blanc);

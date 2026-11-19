@@ -18,7 +18,7 @@ BLOG_DIR = "blog"
 BLOG_HTML = "blog.html"
 SITEMAP = "sitemap.xml"
 SITE_URL = "https://www.lcpatrimoine.net"
-STYLE_VERSION = "39"
+STYLE_VERSION = "40"
 
 ANTHROPIC_API_KEY = os.environ["ANTHROPIC_API_KEY"]
 
@@ -202,6 +202,7 @@ def generate_article_html(title, slug, meta_description, breadcrumb_short, body_
                 <div class="footer-about">
                     <a href="/" class="logo"><img src="../logo.png" alt="LC Patrimoine" style="height:36px;"></a>
                     <p>Cabinet indépendant de gestion de patrimoine en Île-de-France. Bilan patrimonial gratuit.</p>
+                    <p class="footer-reg">Courtier en opérations d'assurance<br><a href="https://www.orias.fr" target="_blank" rel="noopener">ORIAS n°&nbsp;23008103</a> · Membre de la CNCGP</p>
                 </div>
                 <div>
                     <h3>Services</h3>
