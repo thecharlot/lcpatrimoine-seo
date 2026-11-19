@@ -414,6 +414,11 @@ nav .container {
 
 .page-hero-cta { margin-top: 28px; }
 
+/* Avertissements de risque */
+.page-content .risk-note { font-size: 0.92rem; color: var(--gris); margin-top: -4px; }
+.page-content .risk-note strong { color: var(--bleu-nuit); }
+.page-content .risk-disclaimer { font-size: 0.85rem; color: var(--gris); border-top: 1px solid #e5e7eb; padding-top: 16px; margin-top: 32px; }
+
 /* Page 404 */
 .error-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
 
