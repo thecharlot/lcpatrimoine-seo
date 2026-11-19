@@ -414,6 +414,44 @@ nav .container {
 
 .page-hero-cta { margin-top: 28px; }
 
+/* Bandeau de consentement aux cookies */
+.lc-consent {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2000;
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--blanc);
+    color: var(--texte);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.lc-consent p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+.lc-consent a { color: var(--bleu-nuit); }
+.lc-consent-actions { display: flex; gap: 10px; flex-shrink: 0; }
+.lc-consent-btn {
+    min-width: 110px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 2px solid var(--bleu-nuit);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.lc-refuser, .lc-accepter { background: var(--bleu-nuit); color: var(--blanc); } /* même apparence : refuser aussi simple qu'accepter (CNIL) */
+.footer-legal a + a { margin-left: 0; }
+@media (max-width: 600px) {
+    .lc-consent { flex-direction: column; align-items: stretch; }
+    .lc-consent-actions .lc-consent-btn { flex: 1; }
+}
+
 /* Avertissements de risque */
 .page-content .risk-note { font-size: 0.92rem; color: var(--gris); margin-top: -4px; }
 .page-content .risk-note strong { color: var(--bleu-nuit); }

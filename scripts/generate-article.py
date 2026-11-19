@@ -18,7 +18,7 @@ BLOG_DIR = "blog"
 BLOG_HTML = "blog.html"
 SITEMAP = "sitemap.xml"
 SITE_URL = "https://www.lcpatrimoine.net"
-STYLE_VERSION = "41"
+STYLE_VERSION = "42"
 
 ANTHROPIC_API_KEY = os.environ["ANTHROPIC_API_KEY"]
 
@@ -97,6 +97,14 @@ def generate_article_html(title, slug, meta_description, breadcrumb_short, body_
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){{dataLayer.push(arguments);}}
+      // Mode Consentement Google : aucun cookie publicitaire sans accord du visiteur (choix géré par /consent.js)
+      (function () {{
+        var v = 'denied';
+        try {{ var c = JSON.parse(localStorage.getItem('lc-consent')); if (c && c.v === 'granted' && Date.now() - c.t < 15724800000) v = 'granted'; }} catch (e) {{}}
+        gtag('consent', 'default', {{ ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: 'denied' }});
+      }})();
+      gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'url_passthrough', true);
       gtag('js', new Date());
       gtag('config', 'AW-18220726621');
       gtag('event', 'conversion', {{'send_to': 'AW-18220726621/9zk1CPiVubwcEN3yqPBD'}});
@@ -236,11 +244,12 @@ def generate_article_html(title, slug, meta_description, breadcrumb_short, body_
             </div>
             <div class="footer-bottom">
                 <span>&copy; 2026 LC Patrimoine</span>
-                <a href="/mentions-legales">Mentions légales</a>
+                <span class="footer-legal"><a href="/mentions-legales">Mentions légales</a> · <a href="#" class="lc-consent-open">Cookies</a></span>
             </div>
         </div>
     </footer>
     <script>document.getElementById('menuToggle').addEventListener('click', function() {{ document.getElementById('navLinks').classList.toggle('open'); }});</script>
+    <script src="/consent.js" defer></script>
 </body>
 </html>'''
 

@@ -6,6 +6,14 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      // Mode Consentement Google : aucun cookie publicitaire sans accord du visiteur (choix géré par /consent.js)
+      (function () {
+        var v = 'denied';
+        try { var c = JSON.parse(localStorage.getItem('lc-consent')); if (c && c.v === 'granted' && Date.now() - c.t < 15724800000) v = 'granted'; } catch (e) {}
+        gtag('consent', 'default', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: 'denied' });
+      })();
+      gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'url_passthrough', true);
       gtag('js', new Date());
       gtag('config', 'AW-18220726621');
       gtag('event', 'conversion', {'send_to': 'AW-18220726621/9zk1CPiVubwcEN3yqPBD'});
@@ -21,7 +29,7 @@
     <meta property="og:image:alt" content="LC Patrimoine — gestion de patrimoine indépendante en Île-de-France">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
-    <link rel="stylesheet" href="style.css?v=41">
+    <link rel="stylesheet" href="style.css?v=42">
 </head>
 <body>
     <nav>
@@ -149,8 +157,14 @@
                 <li><strong>L'Autorité de contrôle prudentiel et de résolution (ACPR) :</strong><br>Par courrier : 4 Place de Budapest, CS 92459, 75436 PARIS CEDEX 09<br>Par le site : <a href="https://acpr.banque-france.fr" target="_blank" rel="noopener">acpr.banque-france.fr</a></li>
             </ul>
 
-            <h2>Cookies</h2>
-            <p>Ce site n'utilise aucun cookie de suivi ou publicitaire.</p>
+            <h2 id="cookies">Cookies</h2>
+            <p>Ce site n'utilise qu'un seul service susceptible de déposer des cookies : <strong>Google Ads</strong>, qui permet de mesurer l'efficacité des annonces publiées sur Google (par exemple, savoir si une demande de contact fait suite à un clic sur une annonce).</p>
+            <p>Ces cookies ne sont déposés <strong>qu'avec votre accord</strong>, recueilli par le bandeau affiché lors de votre première visite. Tant que vous n'avez pas accepté, aucun cookie publicitaire n'est enregistré sur votre appareil, et le site fonctionne exactement de la même façon si vous refusez.</p>
+            <ul>
+                <li><strong>_gcl_au</strong> et <strong>_gcl_aw</strong> (domaine lcpatrimoine.net) : mesure des conversions issues des annonces Google Ads, durée de 90 jours ;</li>
+                <li>cookies déposés par Google sur ses propres domaines (google.com, doubleclick.net, googleadservices.com), aux mêmes fins, durée de 90 jours.</li>
+            </ul>
+            <p>Votre choix est conservé 6 mois dans votre navigateur. Vous pouvez le modifier à tout moment grâce au lien <a href="#" class="lc-consent-open">Cookies</a> en bas de chaque page. Pour en savoir plus sur l'utilisation de vos données par Google : <a href="https://policies.google.com/technologies/ads?hl=fr" target="_blank" rel="noopener">policies.google.com</a>.</p>
 
             <h2>Loi applicable</h2>
             <p>Les présentes conditions d'utilisation du site sont régies par la loi française et soumises à la compétence des tribunaux du siège social de l'éditeur, sous réserve d'une attribution de compétence spécifique découlant d'un texte de loi ou réglementaire particulier.</p>
@@ -200,10 +214,11 @@
             </div>
             <div class="footer-bottom">
                 <span>&copy; 2026 LC Patrimoine</span>
-                <a href="/mentions-legales">Mentions légales</a>
+                <span class="footer-legal"><a href="/mentions-legales">Mentions légales</a> · <a href="#" class="lc-consent-open">Cookies</a></span>
             </div>
         </div>
     </footer>
     <script>document.getElementById('menuToggle').addEventListener('click', function() { document.getElementById('navLinks').classList.toggle('open'); });</script>
+    <script src="/consent.js" defer></script>
 </body>
 </html>
